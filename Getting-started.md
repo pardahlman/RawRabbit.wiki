@@ -27,15 +27,15 @@ A few things happened here. First off, we created two bus clients. Since we have
 All message handlers in `RawRabbit` has two arguments. The first argument is the actual message (or request in this case). The second argument is the _message context_. We'll get back to that one later. A responder responds to a request by returning a response. The overhead of RPC calls are almost neglectable. On an average computer, 10'000 RPC calls are executed in approximately 2 seconds (that is 0.2 millisecond per call).
 
 ### Publish/Subscribe
-Using a publish/subscribe pattern is a great message driven, asynchronous programming. Programatically, it does not differ much from the _remote procedure call_ above.
+Using a publish/subscribe pattern is a great message driven, asynchronous programming. Programmatically, it does not differ much from the _remote procedure call_ above.
 ```csharp
 var publisher = BusClientFactory.CreateDefault();
 var subscriber = BusClientFactory.CreateDefault();
 			
-subscriber.SubscribeAsync<BasicMessage>((msg, ctx) =>
+subscriber.SubscribeAsync<BasicMessage>((async msg, ctx) =>
 {
-	// do stuff
 	Console.WriteLine(msg.Prop); // Hello, world!
 });
 publisher.PublishAsync(new BasicMessage {Prop = "Hello, world!"});
 ```
+There is no return statement in the subscriber's message handler (or there would be if the method wasn't marked with `async`). If the properties in the message isn't important you could send a message just by typing `publisher.PublishAsync<BasicMessage>()`.
