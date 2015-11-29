@@ -4,7 +4,8 @@ All message handlers in `RawRabbit` have two arguments. The first argument is th
 ```csharp
 firstResponder.RespondAsync<FirstRequest, FirstResponse>(async (req, c) =>
 {
-   await firstResponder.PublishAsync(new BasicMessage(), c.GlobalRequestId); //forward global id here.
+   //forward global id here.
+   await firstResponder.PublishAsync(new BasicMessage(), c.GlobalRequestId);
    return new FirstResponse();
 });
 ```
