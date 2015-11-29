@@ -16,7 +16,7 @@ When is this useful? Authorization is a perfect example; a user requests data fr
 _Message contexts_ are provided to the message handler through the registered `IMessageContextProvider`. This class is responsible for creating/retrieving a message context, as well as serialize it for sending. If you're not planing to do anything to fancy, the default `MessageContextProvider<TContext>` will probably be enough (it is initialized with a `Func<TContext>` that you can specify in your IoC wire-up). For more information about register and resolving bus clients, see the Register DependecyInjection section or the [integration tests for Nack](https://github.com/pardahlman/RawRabbit/blob/master/src/RawRabbit.IntegrationTests/Features/NackingTests.cs).
 
 ## Advanced message context
-`RawRabbit` has support for some advanced concepts, like `Nack` and `RetryLater`. An assumption is that in many cases, the message handler that recieves a message can always handle it, and does not need to retry/nack. However, there are times when you need to use this. Therefore, `RawRabbit` is shipped with an `AdvancedMessageContext`.
+`RawRabbit` has support for some advanced concepts, like `Nack` and `RetryLater`. An assumption is that in many cases, the message handler that recieves a message can always handle it, and does not need to retry/nack. However, there are times when you need to use this. Therefore, `RawRabbit` is shipped with an `AdvancedMessageContext` that lets the handler indicate these things..
 
 ```csharp
 subscriber.SubscribeAsync<BasicMessage>(async (message, context) =>
