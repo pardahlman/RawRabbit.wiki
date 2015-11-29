@@ -4,7 +4,7 @@ Getting started to work with `RawRabbit` is easy. Download the [latest version o
 var raw = BusClientFactory.CreateDefault();
 ```
 
-Next up, it's time to wire up message handlers and publishers. We're going to look at [remote procedure calls](https://www.rabbitmq.com/tutorials/tutorial-six-dotnet.html) and [publish subscribe](https://www.rabbitmq.com/tutorials/tutorial-three-dotnet.html). If you're not familiar with these concept, head over to RabbitMq's homepage and check out there great tutorial. We'll still be here when you're back.
+Next up, it's time to wire up message handlers and publishers. We're going to look at [remote procedure calls](https://www.rabbitmq.com/tutorials/tutorial-six-dotnet.html) and [publish/subscribe](https://www.rabbitmq.com/tutorials/tutorial-three-dotnet.html). If you're not familiar with these concept, head over to RabbitMq's homepage and check out there great tutorial. We'll still be here when you're back.
 
 ### Request/Response (RPC)
 
@@ -24,4 +24,18 @@ var recieved = await requester.RequestAsync<BasicRequest, BasicResponse>();
 
 A few things happened here. First off, we created two bus clients. Since we haven't specified any configuration, it defaults to connecting to `localhost:5672` with the user name and password `guest`/`guest` ([the default user](https://www.rabbitmq.com/access-control.html)). Next up, we wired up the event handler for the responder; saying that it knows how to respond to `BasicRequest` with `BasicReponse`.
 
-All message handlers in `RawRabbit` has two arguments. The first argument is the actual message (or request in this case). The second argument is the _message context_. We'll get back to that one later.
+All message handlers in `RawRabbit` has two arguments. The first argument is the actual message (or request in this case). The second argument is the _message context_. We'll get back to that one later. A responder responds to a request by returning a response. The overhead of RPC calls are almost neglectable. On an average computer, 10'000 RPC calls are executed in approximately 2 seconds (that is 0.2 millisecond per call).
+
+### Publish/Subscribe
+Using a publish/subscribe pattern is a great message driven, asynchronous programming. Programatically, it does not differ much from the _remote procedure call_ above.
+```csharp
+var publisher = BusClientFactory.CreateDefault();
+var subscriber = BusClientFactory.CreateDefault();
+			
+subscriber.SubscribeAsync<BasicMessage>((msg, ctx) =>
+{
+	// do stuff
+	Console.WriteLine(msg.Prop); // Hello, world!
+});
+publisher.PublishAsync(new BasicMessage {Prop = "Hello, world!"});
+```
