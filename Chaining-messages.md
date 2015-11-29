@@ -25,4 +25,4 @@ subscriber.SubscribeAsync<BasicMessage>(async (message, context) =>
 });
 ```
 
-Note that there is *nothing magical* with the `AdvancedMessageContext`. The `Nack` method is wired up in the `IContextEnhancer`. By registering you own context, context provider and context enhancer, you can do just about anything in the message handler.
+Note that there is *nothing magical* with the `AdvancedMessageContext`. The `Nack` method is wired up in the [`IContextEnhancer`](https://github.com/pardahlman/RawRabbit/tree/master/src/RawRabbit/Context/Enhancer). By registering you own context, context provider and context enhancer, you can do just about anything in the message handler.
