@@ -12,3 +12,5 @@ firstResponder.RespondAsync<FirstRequest, FirstResponse>(async (req, c) =>
 
 When is this useful? Authorization is a perfect example; a user requests data from a ui. The user is authenticated and has a set of claims that allows the user to do access some (but not all!) data. The request arrives at the backend of the ui. The endpoint knows what claims the user has, but the data is fetched from multiple underlying services communicate with over RabbitMq. Things like authentication and authorization doesn't have anything to do with the _request_ itself, but it is something that the services needs to know of for filtering data. In this scenario, a custom context can be useful.
 
+## Use a custom message context
+_Message contexts_ are provided to the message handler in through the registered `IMessageContextProvider`. This class is responsible for creating/retrieving a message context, as well as serialize it for sending. If you're not planing to do anything to fancy, the default `MessageContextProvider<TContext>` will probably be enough (it is initialized with a `Func<TContext>` that you can specify in your IoC wire-up).
