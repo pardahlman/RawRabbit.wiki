@@ -19,4 +19,6 @@ subscriber.SubscribeAsync<BasicMessage>(async (message, context) =>
 
 The advanced context has information about
 * Original sent date, that is the `DateTime` when the message was first published
-* Number of retries, that is how many times it has been retried. This is useful for error strategies such as "retry three times, then `Nack` it all together.
+* Number of retries, that is how many times it has been retried. This is useful for error strategies such as "retry three times, then `Nack` it all together).
+
+In order to use `RetryLater`, make sure you use an [advanced message context](https://github.com/pardahlman/RawRabbit/wiki/Chaining-messages#advanced-message-context).
