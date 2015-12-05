@@ -36,3 +36,4 @@ If you feel like `Ack`/`Nack` the entire bulk, that's fine too
 ```csharp
 bulk.AckAll();
 ```
+Learn more and try it out yourself by running the [BulkGetTests.cs](https://github.com/pardahlman/RawRabbit/blob/master/src/RawRabbit.IntegrationTests/Extensions/BulkGetTests.cs)
