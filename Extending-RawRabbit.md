@@ -22,3 +22,5 @@ public static class RawRabbitExtensionExample
 	}
 }
 ```
+
+Wondering about the generic parameter `TContext`? This has to do with the message context that you're using. It can be handly when [chaining messages](https://github.com/pardahlman/RawRabbit/wiki/Chaining-messages) or using advanced contexts like  [delayed requeue of messages](https://github.com/pardahlman/RawRabbit/wiki/Delayed-requeue-of-messages).
