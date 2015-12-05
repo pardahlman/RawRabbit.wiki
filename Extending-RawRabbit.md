@@ -8,13 +8,14 @@ Below is a small boiler plait for an extension
 ```csharp
 public static class RawRabbitExtensionExample
 {
-	public static void PerformOperation<TMessageContext>(this IBusClient<TMessageContext> client)
-		where TMessageContext : IMessageContext
+	public static void DoStuff<TContext>(this IBusClient<TContext> client)
+		where TContext : IMessageContext
 	{
 		var extended = (client as ExtendableBusClient<TMessageContext>);
 		if (extended == null)
 		{
-			throw new InvalidOperationException("Bus client does not support extensions. Make sure that the client is of type ExtendableBusClient.");
+			//TODO: nice error handling
+			throw new InvalidOperationException("");
 		}
 		var channel = extended.GetService<IChannelFactory>().CreateChannel();
 		// resolve stuff, make calls...
