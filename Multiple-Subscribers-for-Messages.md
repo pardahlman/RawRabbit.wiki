@@ -2,7 +2,7 @@
 _Publishing_ and _Subscribing_ to messages involves configuration of _queues_ and _exchanges_, as well as deciding on the routing key a published message should use. If you're interested in learning more about the implications of different type of configuration, see the excellent [tutorials on RabbitMq's site](http://www.rabbitmq.com/tutorials/tutorial-one-dotnet.html).
 
 ### Default behaviour
-By default, RawRabbit assumes that a when a message is published (`client.PublishAsync<BasicMessage>()`) , all _unique_ subscribers wants it get the message delivered. A unique subscriber is just about any subscriber, with the exception of subscribers that have multiple instances on different servers (like a load balanced scenario where the application is installed on multiple servers).
+By default, RawRabbit assumes that a when a message is published (`client.PublishAsync<BasicMessage>()`) , all _unique_ subscribers wants it delivered to them. A unique subscriber is just about any subscriber, with the exception of subscribers that have multiple instances on different servers (like a load balanced scenario where the application is installed on multiple servers).
 
 Why is that? Well, say that you have a subscriber to a message that sends a message to a email address retrieved from the message. If this application service exists on multiple servers and each of them would receive the message, then the user would get as many mails as instances of the service.
 
