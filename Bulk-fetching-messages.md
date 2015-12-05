@@ -1,4 +1,4 @@
-There are times where it is easier to fetch a bunch of messages and process them in a bulk operation, rather than having an active subscriber that processes the messages as they come. This is not part of the core functionality of `RawRabbit`, but exists as a [client extension](http://www.google.com) from the [`RawRabbit.Extensions`](https://www.nuget.org/packages/RawRabbit.Exntensions) package.
+There are times where it is easier to fetch a bunch of messages and process them in a bulk operation, rather than having an active subscriber that processes the messages as they come. This is not part of the core functionality of `RawRabbit`, but exists as a [client extension](https://github.com/pardahlman/RawRabbit/wiki/Extending-RawRabbit) from the [`RawRabbit.Extensions`](https://www.nuget.org/packages/RawRabbit.Exntensions) package.
 
 Getting started with the extensions are easy. Create an bus client using the `RawRabbitFactory.GetExtendableClient()` method. _That's it - you're ready to bulk fetch!_
 
