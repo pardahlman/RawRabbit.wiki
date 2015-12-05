@@ -4,10 +4,10 @@ _Publishing_ and _Subscribing_ to messages involves configuration of _queues_ an
 ### Default behaviour
 By default, RawRabbit assumes that a when a message is published (`client.PublishAsync<BasicMessage>()`) , all _unique_ subscribers wants it delivered to them. A unique subscriber is just about any subscriber, with the exception of subscribers that have multiple instances on different servers (like a load balanced scenario where the application is installed on multiple servers).
 
-Why is that? Well, say that you have a subscriber to a message that sends a message to a email address retrieved from the message. If this application service exists on multiple servers and each of them would receive the message, then the user would get as many mails as instances of the service.
+_Why is that?_ Well, say that you have a subscriber to a message that sends a message to a email address retrieved from the message. If this application service exists on multiple servers and each of them would receive the message, then the user would get as many mails as instances of the service.
 
 The default behaviour, which can be replaced by register a custom implementation of `INamingConvention`, is achieved by creating unique queue names that contains:
-* queue name
+* queue name (extracted from naing convention)
 * the application name (extracted from executing folder)
 * a unique counter of subscriber to a message type (given the instance of the bus client). In order to make the queue names shorter, the counter is emitted for the first subscriber.
 
