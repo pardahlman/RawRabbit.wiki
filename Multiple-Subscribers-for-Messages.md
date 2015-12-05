@@ -20,6 +20,6 @@ Sometimes the defaults aren't good enough for a subscriber. One applied example 
 secondSubscriber.SubscribeAsync<BasicMessage>(async (message, context) =>
 {
     //do stuff...
-}, cfg => cfg.WithSubscriberId("second_subscriber"));
+}, cfg => cfg.WithSubscriberId("unique_id"));
 ```
 
