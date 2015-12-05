@@ -1,4 +1,4 @@
-There are times where it is easier to fetch a bunch of messages and process them in a bulk operation, rather than having an active subscriber that processes the messages as they come. This is not part of the core functionality of `RawRabbit`, but exists as a [client extension](http://www.google.com) from the [`RawRabbit.Extensions`](http://nuget.org) package.
+There are times where it is easier to fetch a bunch of messages and process them in a bulk operation, rather than having an active subscriber that processes the messages as they come. This is not part of the core functionality of `RawRabbit`, but exists as a [client extension](http://www.google.com) from the [`RawRabbit.Extensions`](https://www.nuget.org/packages/RawRabbit.Exntensions) package.
 
 Getting started with the extensions are easy. Create an bus client using the `RawRabbitFactory.GetExtendableClient()` method. _That's it - you're ready to bulk fetch!_
 
@@ -32,8 +32,8 @@ foreach (var message in basics)
 	}
 }
 ```
-If you feel like `Ack`/`Nack` the entire bulk, that's fine too
+If you feel like performing `Ack`/`Nack` the entire bulk, that's fine too
 ```csharp
 bulk.AckAll();
 ```
-Learn more and try it out yourself by running the [BulkGetTests.cs](https://github.com/pardahlman/RawRabbit/blob/master/src/RawRabbit.IntegrationTests/Extensions/BulkGetTests.cs)
+Learn more and try it out yourself by running the [`BulkGetTests.cs`](https://github.com/pardahlman/RawRabbit/blob/master/src/RawRabbit.IntegrationTests/Extensions/BulkGetTests.cs)
