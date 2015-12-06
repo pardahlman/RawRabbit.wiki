@@ -6,7 +6,6 @@ To be able to leverage the [Priority Queue feature](https://www.rabbitmq.com/pri
 subscriber.SubscribeAsync<BasicMessage>(async (message, context) =>
 {
 	// do stuff
-
 }, cfg => cfg
 	.WithQueue(q => q.WithArgument(QueueArgument.MaxPriority, 3))
 	.WithPrefetchCount(1)
