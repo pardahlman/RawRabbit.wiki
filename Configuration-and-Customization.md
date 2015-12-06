@@ -46,7 +46,6 @@ Here's a sample of how the `rawrabbit.json` configuration file could look like
 	}
 }
 ```
-As you've probably already have guessed, the second argument is used for overriding the default implementation of internal `RawRabbit` classes.
 
 ### Using connection strings
 If using the new configuration framework isn't suitable in your project, you could create a `connectionString` that `RawRabbit` can interpret.  The expected format for the connection string is `brokers={comma-seperated list of brokers};requestTimeout=3600`
