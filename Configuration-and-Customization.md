@@ -18,7 +18,7 @@ BusClientFactory.CreateDefault(
 	ioc => ioc.AddTransient<ILogger, SerilogLogger>()
 )
 ```
-Here's a sample of how the `raw.json` configuration file could look like
+Here's a sample of how the `rawrabbit.json` configuration file could look like
 ```js
 {
 	"RequestTimeout": "00:00:10",
