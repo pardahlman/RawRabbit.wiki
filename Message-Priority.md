@@ -11,7 +11,7 @@ subscriber.SubscribeAsync<BasicMessage>(async (message, context) =>
 	.WithPrefetchCount(1)
 );
 ```
-In this example, the prefetch count is sets to one, since the already prefetched messages would be processed before a message with higher priority is processed.
+In this example, the prefetch count is sets to one, since the already prefetched messages would be processed before a not prefetched message with higher priority.
 
 Now that you have a queue that honours the priority property, you can send messages to it with priority set. This is also done with the fluent configuration builder. In fact, with the builder you get access to all `BasicProperties` for a message.
 
